@@ -32,5 +32,5 @@ class AiModel with Equatable {
   }
 
   @override
-  List<Object> get props => [name];
+  List<Object?> get props => [name, isDefault, settings];
 }

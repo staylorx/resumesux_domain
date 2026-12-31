@@ -46,5 +46,5 @@ class Gig with Equatable {
   }
 
   @override
-  List<Object> get props => [title];
+  List<Object?> get props => [concern, location, title, dates, achievements];
 }

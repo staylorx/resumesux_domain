@@ -77,5 +77,16 @@ class Applicant with Equatable {
   }
 
   @override
-  List<Object?> get props => [name, email];
+  List<Object?> get props => [
+    name,
+    preferredName,
+    email,
+    address,
+    phone,
+    linkedin,
+    github,
+    portfolio,
+    gigs,
+    assets,
+  ];
 }
