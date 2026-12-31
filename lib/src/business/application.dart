@@ -45,6 +45,10 @@ class Application with Equatable {
        updatedAt = updatedAt ?? DateTime.now();
 
   /// Returns a copy of this [Application] with the given fields replaced.
+  ///
+  /// Both timestamps are preserved unless passed explicitly, so a no-op
+  /// [copyWith] leaves `createdAt` and `updatedAt` untouched; callers that
+  /// mutate a field pass the new `updatedAt` themselves.
   Application copyWith({
     Applicant? applicant,
     JobReq? jobReq,
@@ -61,18 +65,15 @@ class Application with Equatable {
       coverLetter: coverLetter ?? this.coverLetter,
       feedback: feedback ?? this.feedback,
       createdAt: createdAt ?? this.createdAt,
-      updatedAt: updatedAt ?? DateTime.now(),
+      updatedAt: updatedAt ?? this.updatedAt,
     );
   }
 
+  /// Identity is the application's content, not when it was recorded.
+  ///
+  /// `createdAt` and `updatedAt` are provenance metadata and are excluded,
+  /// matching the [Document] subclasses: two Applications built with the same
+  /// data at different moments are the same application.
   @override
-  List<Object?> get props => [
-    applicant,
-    jobReq,
-    resume,
-    coverLetter,
-    feedback,
-    createdAt,
-    updatedAt,
-  ];
+  List<Object?> get props => [applicant, jobReq, resume, coverLetter, feedback];
 }

@@ -32,6 +32,14 @@ void main() {
       }
     });
 
+    group('When copyWith is called with no arguments', () {
+      test('Then the copy equals the original', () {
+        final original = base();
+
+        expect(original.copyWith(), equals(original));
+      });
+    });
+
     group('When instances are constructed with default settings', () {
       test('Then equal models are equal and a differing name is not', () {
         expect(

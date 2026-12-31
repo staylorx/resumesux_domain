@@ -1,5 +1,13 @@
 ## Unreleased
 
+- Fixed: `Application.copyWith()` no longer stamps a fresh `updatedAt` on a
+  no-op copy — both timestamps are preserved unless passed explicitly.
+  `Application.props` now excludes `createdAt`/`updatedAt` (provenance
+  metadata, not identity), matching the `Document` subclasses, and documents
+  that decision. The unused `AiProvider? provider` parameter on
+  `AiModel.copyWith` was already removed in e5df881 (RSD-2). New tests in
+  `test/src/entities/application_test.dart` and a no-op `copyWith` test in
+  `test/src/aigen/ai_model_test.dart`.
 - Fixed: Applicant, Gig, and AiModel equality now covers every stored field
   (`Applicant.props` adds preferredName, address, phone, linkedin, github,
   portfolio, gigs, assets; `Gig.props` adds concern, location, dates,
