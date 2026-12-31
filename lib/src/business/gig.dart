@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:resumesux_domain/resumesux_domain.dart';
+import '../value_objects/concern.dart';
 
 /// Represents a professional gig or job experience.
 /// It can also be a volunteer position or internship.

@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:resumesux_domain/resumesux_domain.dart';
+import '../../business/job_req.dart';
 
 /// A [JobReqHandle] paired with the [JobReq] it references.
 class JobReqWithHandle {

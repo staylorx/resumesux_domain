@@ -1,7 +1,5 @@
 import 'package:equatable/equatable.dart';
 
-import 'ai_provider.dart';
-
 /// Represents an AI model configuration.
 class AiModel with Equatable {
   /// The model's name.
@@ -23,7 +21,6 @@ class AiModel with Equatable {
   /// Returns a copy of this model with the given fields replaced.
   AiModel copyWith({
     String? name,
-    AiProvider? provider,
     bool? isDefault,
     Map<String, dynamic>? settings,
   }) {

@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:resumesux_domain/resumesux_domain.dart';
+import '../../business/asset.dart';
 
 /// An [AssetHandle] paired with the [Asset] it references.
 class AssetWithHandle {

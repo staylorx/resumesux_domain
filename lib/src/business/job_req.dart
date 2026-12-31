@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:resumesux_domain/resumesux_domain.dart';
+import '../docs/doc.dart';
+import '../value_objects/concern.dart';
 
 /// Represents a job requirement or job posting.
 class JobReq extends Document with Equatable {

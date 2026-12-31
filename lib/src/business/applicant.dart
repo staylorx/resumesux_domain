@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:resumesux_domain/resumesux_domain.dart';
+import '../value_objects/address.dart';
+import 'asset.dart';
+import 'gig.dart';
 
 /// Represents an applicant with personal and professional information.
 class Applicant with Equatable {

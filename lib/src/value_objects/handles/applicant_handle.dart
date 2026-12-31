@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:resumesux_domain/resumesux_domain.dart';
+import '../../business/applicant.dart';
 
 /// An [ApplicantHandle] paired with the [Applicant] it references.
 class ApplicantWithHandle {

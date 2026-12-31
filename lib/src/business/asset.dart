@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:resumesux_domain/resumesux_domain.dart';
+import '../value_objects/tags.dart';
 
 // An asset would be a chunk of text, so a degree might be a chunk of text describing the degree, and
 // it would have a tag of type education associated with it. A license or certification would be another chunk of text,

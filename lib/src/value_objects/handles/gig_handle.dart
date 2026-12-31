@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:resumesux_domain/resumesux_domain.dart';
+import '../../business/gig.dart';
 
 /// A [GigHandle] paired with the [Gig] it references.
 class GigWithHandle {
