@@ -6,10 +6,10 @@ title: >-
 status: Done
 assignee: []
 created_date: '2026-12-31T17:27:04Z'
-updated_date: '2026-12-31T19:26:56Z'
+updated_date: '2026-12-31T19:27:37Z'
 field_updated_at:
   status: '2026-12-31T19:26:56.819Z'
-  content: '2026-12-31T19:26:56.819Z'
+  content: '2026-12-31T19:27:37.238Z'
 labels: []
 dependencies: []
 type: bug
@@ -52,6 +52,14 @@ created: 2026-12-31T19:26:56Z
 ---
 
 RSD-3 fixed in 5549780. Gate: dart format --output=none --set-exit-if-changed lib test -> 0 changed; dart analyze --fatal-infos --fatal-warnings -> No issues found!; dart test -> 46 passed (was 25). Closed 2026-12-31.
+
+---
+
+created: 2026-12-31T19:27:37Z
+
+---
+
+Correction: the fix commit was rebased onto origin/main (c8273d5) before the push, so it is 80e2fde, not 5549780. Close commit 66c386c. Re-ran the gates on the rebased tree: dart run melos run analyze -> No issues found!; dart run melos run test -> 46 passed.
 
 ---
 <!-- COMMENTS:END -->
