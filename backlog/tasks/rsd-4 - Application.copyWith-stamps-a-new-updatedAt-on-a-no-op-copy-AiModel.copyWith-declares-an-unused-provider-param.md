@@ -6,9 +6,9 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-31T17:27:05Z'
-updated_date: '2026-12-31T17:27:28Z'
+updated_date: '2026-12-31T18:21:55Z'
 field_updated_at:
-  content: '2026-12-31T17:27:28.248Z'
+  content: '2026-12-31T18:21:55.306Z'
 labels: []
 dependencies: []
 type: bug
@@ -31,3 +31,9 @@ Two real defects in `copyWith`: lib/src/business/application.dart:62 builds `upd
 - [ ] #3 AiModel.copyWith no longer declares an unused provider parameter
 - [ ] #4 tests cover both classes; `dart analyze` and `dart test` green
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Scope overlap (RSD-2, e5df881): the unused AiProvider? provider param of AiModel.copyWith and ai_model.dart's import of ai_provider.dart were removed there to make the new dart_arch_test cycle gate green. Remaining on this card: Application.copyWith updatedAt default and the timestamp/props decision.
+<!-- SECTION:NOTES:END -->
