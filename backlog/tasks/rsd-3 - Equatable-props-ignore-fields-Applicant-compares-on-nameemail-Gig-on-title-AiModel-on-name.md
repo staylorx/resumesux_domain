@@ -3,9 +3,13 @@ id: RSD-3
 title: >-
   Equatable props ignore fields: Applicant compares on name+email, Gig on title,
   AiModel on name
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-31T17:27:04Z'
+updated_date: '2026-12-31T19:26:56Z'
+field_updated_at:
+  status: '2026-12-31T19:26:56.819Z'
+  content: '2026-12-31T19:26:56.819Z'
 labels: []
 dependencies: []
 type: bug
@@ -13,6 +17,10 @@ ordinal: 3000
 workflow_history:
   - at: '2026-12-31T17:27:05Z'
     status: To Do
+  - at: '2026-12-31T19:26:56Z'
+    from: To Do
+    status: Done
+    checked: {ac: [1, 2, 3, 4, 5]}
 ---
 
 ## Description
@@ -23,9 +31,33 @@ Three classes carry an Equatable `props` list that covers only part of their sta
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Applicant.props covers every field declared on Applicant
-- [ ] #2 Gig.props covers every field declared on Gig
-- [ ] #3 AiModel.props covers every field declared on AiModel
-- [ ] #4 tests show two instances differing only in a previously-ignored field are not equal
-- [ ] #5 `dart analyze` and `dart test` green
+- [x] #1 Applicant.props covers every field declared on Applicant
+- [x] #2 Gig.props covers every field declared on Gig
+- [x] #3 AiModel.props covers every field declared on AiModel
+- [x] #4 tests show two instances differing only in a previously-ignored field are not equal
+- [x] #5 `dart analyze` and `dart test` green
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Applicant.props now lists all 10 fields (was name, email); Gig.props all 5 (was title); AiModel.props all 3 (was name). Sweep of the other Equatable classes found no other partial list: AiProvider, Config, Concern, Address, Tags and the handles each list every field they declare; Document subclasses exclude the shared createdAt/updatedAt by design (RSD-4 carries the Application timestamp decision). New tests: test/src/entities/applicant_test.dart, test/src/entities/gig_test.dart, test/src/aigen/ai_model_test.dart.
+<!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+created: 2026-12-31T19:26:56Z
+
+---
+
+RSD-3 fixed in 5549780. Gate: dart format --output=none --set-exit-if-changed lib test -> 0 changed; dart analyze --fatal-infos --fatal-warnings -> No issues found!; dart test -> 46 passed (was 25). Closed 2026-12-31.
+
+---
+<!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Applicant, Gig and AiModel props now cover every stored field; 21 new equality tests (46 total), analyze clean, format 0 changed. Repo has publish_to: none and no release channel, so origin/main is the artifact.
+<!-- SECTION:FINAL_SUMMARY:END -->
