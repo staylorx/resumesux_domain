@@ -37,7 +37,13 @@
 
 ## 1.1.0
 
-- Big refactor
+- Big refactor. Version origin: 3084178 (2026-01-11) added this heading and
+  bumped `pubspec.yaml` to `1.1.0` in the same commit; the package version then
+  ran 1.0.0 → 1.0.1 → 1.0.2 → 1.1.0 → 1.1.1 → 1.1.2 (a1d61f7). The 2026-02-20
+  rewrite to the domain-only package (6f4179d) reset `pubspec.yaml` to `1.0.0`
+  without changing this file; RSD-7 restores `version: 1.1.0` so pubspec and
+  this top entry agree. `publish_to: none` and no tag exists — consumers pin a
+  commit SHA.
 
 ## 1.0.0
 
