@@ -25,6 +25,29 @@ void main() {
       ],
     );
 
+    group('When constructed with only required fields', () {
+      test('Then optional fields are null and lists are empty', () {
+        const applicant = Applicant(name: 'Jane', email: 'jane@example.com');
+
+        expect(applicant.preferredName, isNull);
+        expect(applicant.address, isNull);
+        expect(applicant.phone, isNull);
+        expect(applicant.linkedin, isNull);
+        expect(applicant.github, isNull);
+        expect(applicant.portfolio, isNull);
+        expect(applicant.gigs, isEmpty);
+        expect(applicant.assets, isEmpty);
+      });
+    });
+
+    group('When copyWith is called with no arguments', () {
+      test('Then the copy equals the original', () {
+        final original = base();
+
+        expect(original.copyWith(), equals(original));
+      });
+    });
+
     group('When two instances carry the same values', () {
       test('Then they are equal and share a hashCode', () {
         expect(base(), equals(base()));

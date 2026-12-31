@@ -1,5 +1,14 @@
 ## Unreleased
 
+- Added: unit tests for every public type exported by
+  `lib/resumesux_domain.dart` — `Config`, `Asset`, `JobReq`, the document types
+  (`Document`, `Resume`, `CoverLetter`, `Feedback`, `AiResponse`), `AiProvider`,
+  `Address`, `Tags`, the five handles and their `WithHandle` wrappers, and the
+  `FolderField` enum — covering construction defaults, equality and `copyWith`
+  where the type declares them. Test paths now mirror `lib/src/`
+  (`business/`, `value_objects/`, `value_objects/handles/`, `docs/`,
+  `aigen/`, `config/`, `enums/`); `concern_test.dart` and the existing
+  entity tests moved out of `test/src/entities/`. 158 tests pass, up from 52.
 - Fixed: `Application.copyWith()` no longer stamps a fresh `updatedAt` on a
   no-op copy — both timestamps are preserved unless passed explicitly.
   `Application.props` now excludes `createdAt`/`updatedAt` (provenance

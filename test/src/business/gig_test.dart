@@ -12,6 +12,26 @@ void main() {
       achievements: ['Shipped the thing'],
     );
 
+    group('When constructed with only title', () {
+      test('Then optional fields are null', () {
+        const gig = Gig(title: 'Engineer');
+
+        expect(gig.title, equals('Engineer'));
+        expect(gig.concern, isNull);
+        expect(gig.location, isNull);
+        expect(gig.dates, isNull);
+        expect(gig.achievements, isNull);
+      });
+    });
+
+    group('When copyWith is called with no arguments', () {
+      test('Then the copy equals the original', () {
+        final original = base();
+
+        expect(original.copyWith(), equals(original));
+      });
+    });
+
     group('When two instances carry the same values', () {
       test('Then they are equal and share a hashCode', () {
         expect(base(), equals(base()));

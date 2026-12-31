@@ -16,6 +16,20 @@ void main() {
       resume: Resume(content: '# John Doe'),
     );
 
+    group('When constructed without optional fields or timestamps', () {
+      test('Then optional documents are null and timestamps are set', () {
+        final application = base();
+
+        expect(application.applicant.name, equals('John Doe'));
+        expect(application.jobReq.title, equals('Engineer'));
+        expect(application.resume.content, equals('# John Doe'));
+        expect(application.coverLetter, isNull);
+        expect(application.feedback, isNull);
+        expect(application.createdAt, isNotNull);
+        expect(application.updatedAt, isNotNull);
+      });
+    });
+
     group('When copyWith is called with no arguments', () {
       test('Then createdAt and updatedAt are preserved', () {
         final original = base();
