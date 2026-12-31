@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'doc.dart';
 
 /// Represents a cover letter document with its content.
-class CoverLetter extends Document with EquatableMixin {
+class CoverLetter extends Document with Equatable {
   /// Constructs a [CoverLetter] with the given content.
   CoverLetter({
     required super.content,

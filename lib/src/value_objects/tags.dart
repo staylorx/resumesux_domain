@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 /// Represents a collection of tags as an immutable set of strings.
-class Tags with EquatableMixin {
+class Tags with Equatable {
   /// The underlying set of tag values.
   final Set<String> values;
 

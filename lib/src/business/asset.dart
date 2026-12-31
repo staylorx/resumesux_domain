@@ -9,7 +9,7 @@ import 'package:resumesux_domain/resumesux_domain.dart';
 // or degree-granting institution, or license/certification authority.
 
 /// Represents an asset (license, certification, education, etc.) containing content and optional associated tags.
-class Asset with EquatableMixin {
+class Asset with Equatable {
   /// The text content of the asset.
   final String content;
 

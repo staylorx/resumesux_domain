@@ -4,7 +4,7 @@ import 'tags.dart';
 
 /// Represents a concern, which can be a company, school, organization, or any entity
 /// where a gig occurred or a job requirement is for.
-class Concern with EquatableMixin {
+class Concern with Equatable {
   /// The concern's name.
   final String name;
 

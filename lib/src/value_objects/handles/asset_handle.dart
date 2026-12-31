@@ -14,7 +14,7 @@ class AssetWithHandle {
 }
 
 /// An immutable identifier for an asset.
-class AssetHandle with EquatableMixin {
+class AssetHandle with Equatable {
   /// The raw handle value.
   final String value;
 

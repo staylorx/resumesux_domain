@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 /// Represents a physical address with optional street, city, state, and zip components.
-class Address with EquatableMixin {
+class Address with Equatable {
   /// The first street address line.
   final String? street1;
 

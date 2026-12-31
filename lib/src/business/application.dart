@@ -10,7 +10,7 @@ import '../docs/resume.dart';
 /// and links to the applicant and job requirement.
 /// Applications are saved to disk in a structured format, within an output directory
 /// specified by the user, then in `<concern>/<job_title>/application_<timestamp>/*.md` files
-class Application with EquatableMixin {
+class Application with Equatable {
   /// The applicant the application belongs to.
   final Applicant applicant;
 

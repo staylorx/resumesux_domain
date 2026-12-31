@@ -14,7 +14,7 @@ class GigWithHandle {
 }
 
 /// An immutable identifier for a gig.
-class GigHandle with EquatableMixin {
+class GigHandle with Equatable {
   /// The raw handle value.
   final String value;
 

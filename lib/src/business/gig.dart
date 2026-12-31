@@ -3,7 +3,7 @@ import 'package:resumesux_domain/resumesux_domain.dart';
 
 /// Represents a professional gig or job experience.
 /// It can also be a volunteer position or internship.
-class Gig with EquatableMixin {
+class Gig with Equatable {
   /// The concern (company or organization) where the gig took place.
   final Concern? concern;
 

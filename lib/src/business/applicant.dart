@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:resumesux_domain/resumesux_domain.dart';
 
 /// Represents an applicant with personal and professional information.
-class Applicant with EquatableMixin {
+class Applicant with Equatable {
   /// The applicant's full name.
   final String name;
 

@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 import 'doc.dart';
 
 /// Represents a resume document with its content.
-class Resume extends Document with EquatableMixin {
+class Resume extends Document with Equatable {
   /// Constructs a [Resume] with the given content.
   Resume({
     required super.content,

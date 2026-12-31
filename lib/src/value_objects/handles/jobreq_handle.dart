@@ -14,7 +14,7 @@ class JobReqWithHandle {
 }
 
 /// An immutable identifier for a job requirement.
-class JobReqHandle with EquatableMixin {
+class JobReqHandle with Equatable {
   /// The raw handle value.
   final String value;
 

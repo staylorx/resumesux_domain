@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 import 'ai_model.dart';
 
 /// Represents an AI provider configuration.
-class AiProvider with EquatableMixin {
+class AiProvider with Equatable {
   /// The provider's name.
   final String name;
 

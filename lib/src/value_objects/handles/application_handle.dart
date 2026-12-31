@@ -14,7 +14,7 @@ class ApplicationWithHandle {
 }
 
 /// An immutable identifier for an application.
-class ApplicationHandle with EquatableMixin {
+class ApplicationHandle with Equatable {
   /// The raw handle value.
   final String value;
 

@@ -4,7 +4,7 @@ import '../aigen/ai_provider.dart';
 import '../enums/folder_field.dart';
 
 /// Represents the application configuration including output settings and AI providers.
-class Config with EquatableMixin {
+class Config with Equatable {
   /// Directory where generated application output is written.
   final String outputDir;
 

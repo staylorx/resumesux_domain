@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:resumesux_domain/resumesux_domain.dart';
 
 /// Represents a job requirement or job posting.
-class JobReq extends Document with EquatableMixin {
+class JobReq extends Document with Equatable {
   /// The title of the job.
   final String title;
 

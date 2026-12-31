@@ -14,7 +14,7 @@ class ApplicantWithHandle {
 }
 
 /// An immutable identifier for an applicant.
-class ApplicantHandle with EquatableMixin {
+class ApplicantHandle with Equatable {
   /// The raw handle value.
   final String value;
 

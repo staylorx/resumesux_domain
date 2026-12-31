@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 import 'doc.dart';
 
 /// Represents feedback document with its content.
-class Feedback extends Document with EquatableMixin {
+class Feedback extends Document with Equatable {
   /// Constructs a [Feedback] with the given content.
   Feedback({
     required super.content,
