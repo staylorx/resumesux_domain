@@ -1,27 +1,34 @@
 # ResumesUX Domain
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://pub.dev/packages/resumesux_domain)
+`resumesux_domain` — domain entities, value objects, enums and document types
+for resume and job-application management. Pure Dart (no Flutter SDK
+dependency), framework-agnostic, and consumed as a pinned git dependency by the
+ResumesUX application. This is a private package: `pubspec.yaml` sets
+`publish_to: none`, so it is not published to pub.dev.
+
 [![License](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE)
 
-A Dart package providing domain entities and value objects for resume and job application management. This package implements the domain layer following Clean Architecture principles, featuring immutable entities, value objects, and enums for type-safe business logic.
+## Getting started
 
-## Installation
-
-Add this package to your `pubspec.yaml`:
+Add the package as a git dependency in the consumer's `pubspec.yaml`, then
+fetch dependencies and run the gates:
 
 ```yaml
 dependencies:
   resumesux_domain:
-    path: ../path/to/resumesux_domain
+    git:
+      url: https://github.com/staylorx/resumesux_domain.git
+      ref: main
 ```
-
-Then run:
 
 ```bash
-flutter pub get
-# or
 dart pub get
+dart run melos run analyze
+dart run melos run test
 ```
+
+The task names are the `melos:` scripts in `pubspec.yaml`: `analyze` runs
+`dart analyze --fatal-infos --fatal-warnings`, and `test` runs `dart test`.
 
 ## Usage
 
@@ -31,9 +38,7 @@ Import the package in your Dart code:
 import 'package:resumesux_domain/resumesux_domain.dart';
 ```
 
-### Basic Example
-
-Create an applicant entity:
+Create an applicant with a gig and an asset:
 
 ```dart
 final applicant = Applicant(
@@ -44,13 +49,15 @@ final applicant = Applicant(
   gigs: [
     Gig(
       title: 'Software Engineer',
-      company: 'Tech Corp',
-      description: 'Developed mobile applications using Flutter',
-      startDate: DateTime(2020, 1, 1),
-      endDate: DateTime(2023, 12, 31),
+      concern: Concern(name: 'Tech Corp', location: 'Denver, CO'),
+      location: 'Denver, CO',
+      dates: '2020 - 2023',
+      achievements: ['Developed mobile applications using Flutter'],
     ),
   ],
-  assets: [],
+  assets: [
+    Asset(content: 'B.Sc. Computer Science', tags: Tags({'education'})),
+  ],
 );
 ```
 
@@ -95,26 +102,20 @@ final resume = Resume(
 
 - **`Document`**: Abstract base for document types
 
-## Architecture
-
-This package follows Clean Architecture principles:
-
-- **Domain Layer**: Business logic, entities, value objects, and enums
-- Framework-agnostic design for use with any Dart/Flutter presentation framework
-
 ## Testing
 
-Unit tests are included for entities and value objects. Run tests with:
+Unit tests cover every type exported by `lib/resumesux_domain.dart`, with test
+files mirroring `lib/src/`. The boundary gate in `test/architecture_test.dart`
+enforces a populated, cycle-free production graph and a closed front door.
 
 ```bash
-flutter test
-# or
 dart test
 ```
 
-## Contributing
+## Docs
 
-Contributions are welcome! Please ensure changes maintain Clean Architecture principles and include tests.
+- Local wiring, layer notes, and gates: [AGENTS.md](AGENTS.md)
+- Open work: the [backlog board](backlog/) (`backlog task list`)
 
 ## License
 

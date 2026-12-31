@@ -1,5 +1,14 @@
 ## Unreleased
 
+- Fixed: README usage example now compiles against the real API — `Gig`
+  takes `concern`, `location`, `title`, `dates` (a `String?`), and
+  `achievements`, not `company`/`description`/`startDate`/`endDate` (RSD-6).
+  README claims now match the repo: pub.dev version badge dropped
+  (`publish_to: none`), Dart commands instead of Flutter, test coverage
+  stated as covering every exported type, and the gate commands name the
+  repo's real melos scripts. Added `test/readme_contract_test.dart` (bible
+  §1.6/§2.8/§9.12) pinning README links, path claims, melos task names, and
+  the package name.
 - Added: unit tests for every public type exported by
   `lib/resumesux_domain.dart` — `Config`, `Asset`, `JobReq`, the document types
   (`Document`, `Resume`, `CoverLetter`, `Feedback`, `AiResponse`), `AiProvider`,
