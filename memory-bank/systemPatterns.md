@@ -1,51 +1,74 @@
 # System Patterns
 
-This file documents recurring patterns and architectural principles used in the system.
+This file documents the recurring patterns used in the code present in this
+repository.
 
-## Clean Architecture Principles
+## Layering
 
-The codebase strictly follows Clean Architecture with clear layer separation:
+Production code lives under `lib/src/` in one folder per concern:
+`lib/src/business/`, `lib/src/docs/`, `lib/src/aigen/`, `lib/src/config/`,
+`lib/src/value_objects/`, `lib/src/value_objects/handles/`,
+`lib/src/enums/`. Everything is re-exported through the one barrel
+`lib/resumesux_domain.dart`. No `lib/src/` library imports the barrel — the
+boundary gate in `test/architecture_test.dart` enforces a populated, cycle-free
+dependency graph and that closed front door.
 
-- **Entities**: Pure business objects (Applicant, JobReq, Resume, etc.) with no external dependencies
-- **Use Cases**: Application logic orchestrating entities, injected with repository interfaces
-- **Adapters**: Repository implementations connecting use cases to external systems (database, AI services)
-- **Frameworks**: External libraries and infrastructure (Sembast, HTTP clients)
+Dependencies point inward only: entities and value objects import only
+`equatable` and each other; nothing here imports the application package, a
+framework, `dart:io`, or `dart:async`.
 
-Dependencies flow inward only; no entity touches data layer directly.
+## Immutability and equality
 
-## Functional Programming with fpdart
+Every entity and value object is immutable and uses the `Equatable` mixin,
+declaring `props` over every field it stores:
 
-- Uses `Either<Failure, T>` for error handling instead of exceptions
-- `TaskEither` for async operations
-- Dependency injection via constructor parameters, no global state
+- `Applicant`, `Application`, `JobReq`, `Gig`, `Asset`, `Config`, `AiProvider`,
+  `AiModel`, `Concern`, `Address`, `Tags`, and the five handles all list every
+  declared field in `props`, so two instances differing in any stored field
+  compare unequal.
+- The `Document` subclasses (`JobReq`, `Resume`, `CoverLetter`, `Feedback`,
+  `AiResponse`) keep `createdAt`/`updatedAt` out of `props`: timestamps are
+  provenance metadata, not identity. That decision is recorded in `CHANGELOG.md`.
 
-## Repository Pattern
+`copyWith` returns a new instance with the named fields replaced (`??` against
+the current value). `Application.copyWith` preserves both timestamps unless
+passed explicitly; the `Document` subclasses preserve `createdAt` and stamp a
+fresh `updatedAt` when copying content. Constructors are `const` wherever the
+fields allow it.
 
-- Domain defines repository interfaces (e.g., `ApplicantRepository`)
-- Data layer implements concrete repositories (e.g., `ApplicantRepositoryImpl`)
-- Use cases depend on abstractions, injected at runtime
+## Value objects and handles
 
-## AI Service Integration
+- `Address`, `Concern`, `Tags`, and the `*Handle` classes are small immutable
+  wrappers with `Equatable` equality. `Tags` wraps an immutable `Set<String>`
+  and offers `add`/`remove`/`contains` returning new instances.
+- Each handle lives beside a `*WithHandle` pair (`ApplicantWithHandle`,
+  `ApplicationWithHandle`, `AssetWithHandle`, `GigWithHandle`,
+  `JobReqWithHandle`) that pairs the handle with the entity it references.
 
-- `AiService` interface abstracts AI provider details
-- Supports multiple providers (LM Studio, Ollama) via configuration
-- AI responses cached and saved for debugging/testing
+## Configuration and AI types
 
-## Configuration Management
+`Config` carries output settings, folder ordering (`FolderField`), the
+`Applicant`, and the list of `AiProvider`s; an `AiProvider` carries its URL, key,
+models, optional default model and settings; an `AiModel` carries its name,
+default flag and settings. These are pure configuration/data types — this
+package performs no AI calls and stores nothing.
 
-- YAML-based configuration with schema validation
-- Supports multiple AI providers and models
-- Environment-specific settings
+## Error style
 
-## Testing Patterns
+The package holds pure data: entities and value objects do not throw and there
+are no `Failure` types or functional error wrappers here. `AGENTS.md` declares
+this layer's error style; error handling lives in the application layer.
 
-- Unit tests for pure functions and entities
-- Integration tests for end-to-end workflows with mocked AI services
-- Benchmark tests for performance-critical operations
-- Mocktail for mocking dependencies
+## Gates and tests
 
-## Error Handling
-
-- Custom `Failure` types for domain-specific errors
-- Either monad for propagating failures through layers
-- No throwing exceptions in domain layer
+- `test/architecture_test.dart` — the `dart_arch_test` boundary gate (graph
+  populated, cycle-free, front door closed).
+- `test/readme_contract_test.dart` — resolves the path, link and melos-script
+  claims made by `README.md`.
+- `test/memory_bank_contract_test.dart` — resolves the path claims made by the
+  files in `memory-bank/`.
+- `test/src/` mirrors `lib/src/` with one test file per exported type.
+- Gates are the `melos:` scripts in `pubspec.yaml`: `dart run melos run analyze`
+  (`dart analyze --fatal-infos --fatal-warnings`) and `dart run melos run test`.
+  Lints come from `analysis_options.yaml` (`lints` recommended set plus
+  `public_member_api_docs`, `always_declare_return_types`, `avoid_print`).

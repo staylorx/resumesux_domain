@@ -1,5 +1,16 @@
 ## Unreleased
 
+- Fixed: `memory-bank/` now describes the domain-only package that is actually
+  in this repo (RSD-8). `memory-bank/activeContext.md`,
+  `memory-bank/decisionLog.md`, `memory-bank/productContext.md`,
+  `memory-bank/progress.md` and `memory-bank/systemPatterns.md` were rewritten
+  against the current `lib/src/` tree and `test/` suite: the previous text
+  carried over use cases, repository implementations, a Sembast data layer, AI
+  service integration and integration tests from an earlier full-application
+  version, none of which exist here. Added
+  `test/memory_bank_contract_test.dart` (bible §1.6/§2.12) resolving every path
+  claimed by a memory-bank file, so the same drift turns the gate red next
+  time.
 - Fixed: README usage example now compiles against the real API — `Gig`
   takes `concern`, `location`, `title`, `dates` (a `String?`), and
   `achievements`, not `company`/`description`/`startDate`/`endDate` (RSD-6).

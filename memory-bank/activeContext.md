@@ -1,26 +1,37 @@
 # Active Context
 
-This file tracks the project's current status and active work items.
+This file tracks the package's current status and active work.
 
 ## Current Status
 
-The resumesux_domain package is a stable, well-tested Dart package implementing Clean Architecture for AI-powered resume and job application generation. Key features include:
+`resumesux_domain` is a pure-Dart domain package at version 1.1.0
+(`publish_to: none`, Apache 2.0 in `LICENSE`). It provides the immutable domain
+types consumed by the ResumesUX application package: entities
+(`lib/src/business/`), document types (`lib/src/docs/`), AI configuration types
+(`lib/src/aigen/`), `Config` (`lib/src/config/`), value objects and handles
+(`lib/src/value_objects/`), and the `FolderField` enum (`lib/src/enums/`), all
+re-exported through `lib/resumesux_domain.dart`.
 
-- Domain layer with entities, use cases, and repositories
-- Data layer with adapters, models, and storage (Sembast database)
-- AI service integration supporting multiple providers (LM Studio, Ollama)
-- Comprehensive integration tests covering end-to-end workflows
-- Apache 2.0 license
+The package is layered under `resumesux_application`, pinned as a git
+dependency by commit ref. It has no use cases, repositories, datasources,
+storage, AI clients or integration tests — those live in the application
+package.
 
 ## Recent Developments
 
-- Completed comprehensive integration tests for resume/cover letter generation
-- Added Apache 2.0 license and updated documentation
-- Refactored job requirement parsing to use AI-based approach, removing complex file datasource
-- Created GenerateAndSaveApplicationUsecase for streamlined application generation and saving
-- Fixed output path generation for job applications
+- Unit tests now cover every public type exported by the barrel, with test
+  files mirroring `lib/src/` under `test/src/`.
+- Equality props were corrected so every stored field participates (timestamps
+  remain excluded from `Document` subclass props by design), and
+  `Application.copyWith` preserves timestamps on a no-op copy.
+- `test/readme_contract_test.dart` pins the claims made by `README.md`;
+  this rewrite added `test/memory_bank_contract_test.dart` to pin the path
+  claims in `memory-bank/`.
+- `memory-bank/` was rewritten to describe the repository as it actually is
+  (RSD-8); the previous contents described a package with use cases, a Sembast
+  data layer and integration tests that do not exist here.
 
 ## Active Work Items
 
-- None currently; package is ready for use in presentation layer applications
-- Potential future enhancements: additional AI providers, expanded test coverage, performance optimizations
+- None open. Check the repo's `backlog/` board (`backlog task list`) for the
+  live list of work.
